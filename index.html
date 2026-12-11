@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how shared equipment changes step-free detours on a synthetic station graph, using Relate by Neo4j.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>StepFree Switchboard</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#decision">Skip to the route decision</a>
+  <header class="masthead wrap">
+    <span class="brand"><span class="mark" aria-hidden="true">↳</span> StepFree<span class="brand-muted"> Switchboard</span></span>
+    <span class="flag"><span aria-hidden="true"></span> Simulation · not live travel advice</span>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">Service desk exercise <span> / </span> Exhibit 01</p>
+      <h1 id="title">Two lifts.<br>One point of failure.</h1>
+      <p>When a lift fails, is the next route really independent? Trace the equipment each route needs before giving an answer.</p>
+      <div class="journey"><div><small>FROM</small><strong id="journey-from">Museum street entrance</strong></div><span aria-hidden="true">→</span><div><small>TO</small><strong id="journey-to">Harbor platform</strong></div></div>
+    </section>
+    <p id="startup" class="startup" role="status">Starting local Relate engine…</p>
+    <noscript><p class="startup">Enable JavaScript to run the embedded Relate engine.</p></noscript>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="controls" aria-labelledby="incident-title">
+        <p class="kicker">01 / Change the facts</p>
+        <h2 id="incident-title">Model an incident</h2>
+        <div id="presets" class="presets" role="group" aria-label="Incident examples"></div>
+        <details class="assets">
+          <summary>Set equipment failures</summary>
+          <p>Choose which equipment is out in this simulation.</p>
+          <fieldset id="assets"><legend class="sr-only">Out-of-service equipment</legend></fieldset>
+        </details>
+        <button type="button" id="reverse" class="preset secondary" aria-pressed="false">Reverse trip direction</button>
+        <label class="whatif"><input type="checkbox" id="rewire"> <span><strong>Rewire South lift</strong><small>Temporary what-if: use Harbor power instead.</small></span></label>
+        <p id="graph-facts" class="facts"></p>
+      </aside>
+      <section class="decision" id="decision" aria-labelledby="decision-title" tabindex="-1">
+        <p class="kicker">02 / Answer the inquiry</p>
+        <h2 id="decision-title" class="sr-only">Route decision</h2>
+        <div id="verdict" class="verdict" role="status" aria-atomic="true"></div>
+        <div class="compare" aria-labelledby="compare-title">
+          <h3 id="compare-title">Direct equipment check vs. full dependency trace</h3>
+          <p id="comparison"></p>
+        </div>
+        <p id="shared-cause" class="callout" hidden></p>
+        <section class="routes" aria-labelledby="routes-title">
+          <h3 id="routes-title">Modeled routes</h3>
+          <p>Select a route to inspect the evidence behind its status.</p>
+          <div id="route-list" class="route-list" role="group" aria-label="Route evidence"></div>
+          <div id="evidence" class="evidence" aria-live="polite"></div>
+        </section>
+        <details class="inspector">
+          <summary>Inspect the Relate query and JSON result</summary>
+          <p>Fixed Cypher runs in this browser. The native snapshot is built from the same seed, not exported by the browser.</p>
+          <p>Native snapshot build input, <code>seed.cypher</code> SHA-256:<br><code class="digest">c0f96c8d267178b47e51242068437b28e824810b9c0b9162782517a856a735ca</code>. The verifier compares results with both engines.</p>
+          <p class="links"><a href="./data/stepfree.rl" download>Download native Relate snapshot</a><a href="./data/seed.cypher">Open the seed</a></p>
+          <h4>Cypher and bound input</h4><pre id="query"></pre>
+          <h4>Rows returned by Relate</h4><pre id="query-result"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">Synthetic topology and walk-time estimates. No service status, journey guidance or accessibility certification.</footer>
+</body>
+</html>
